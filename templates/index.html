@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Inventory Management{% endblock %}
+
+{% block content %}
+<div class="home-section">
+    <h2>Select a Category</h2>
+    <div class="category-grid">
+        {% for category in categories %}
+        <a href="/products/{{ category.id }}" class="category-box">
+            <h3>{{ category.name }}</h3>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

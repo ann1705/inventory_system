@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Product - Inventory Management{% endblock %}
+
+{% block content %}
+<div class="edit-section">
+    <h2>Edit Product</h2>
+    <form method="POST" class="form">
+        <input type="text" name="name" value="{{ product.name }}" required>
+        <input type="number" name="price" step="0.01" value="{{ product.price }}" required>
+        <input type="number" name="quantity" value="{{ product.quantity }}" required>
+        <select name="category_id" required>
+            {% for category in categories %}
+            <option value="{{ category.id }}" {% if category.id == product.category_id %}selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn-primary">Update Product</button>
+        <a href="/add" class="btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

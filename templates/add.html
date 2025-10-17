@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Add/Manage - Inventory Management{% endblock %}
+
+{% block content %}
+<div class="add-section">
+    <div class="manage-tabs">
+        <button class="tab-btn active" onclick="showTab('products')">Products</button>
+        <button class="tab-btn" onclick="showTab('categories')">Categories</button>
+    </div>
+
+    <div id="products-tab" class="tab-content active">
+        <div class="add-container">
+            <div class="form-column">
+                <h3>Add New Product</h3>
+                <form method="POST" class="form">
+                    <input type="hidden" name="action" value="add_product">
+                    <input type="text" name="name" placeholder="Product Name" required>
+                    <input type="number" name="price" step="0.01" placeholder="Price" required>
+                    <input type="number" name="quantity" placeholder="Quantity" required>
+                    <select name="category_id" required>
+                        <option value="">Select Category</option>
+                        {% for category in categories %}
+                        <option value="{{ category.id }}">{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn-primary">Add Product</button>
+                </form>
+            </div>
+
+            <div class="products-column">
+                <h3>Products List</h3>
+                <div class="products-list">
+                    {% for product in products %}
+                    <div class="product-item">
+                        <div class="product-info">
+                            <strong>{{ product.name }}</strong>
+                            <p>{{ product.category.name }} - ₱{{ "%.2f"|format(product.price) }} - Stock: {{ product.quantity }}</p>
+                        </div>
+                        <div class="product-actions">
+                            <a href="/edit_product/{{ product.id }}" class="btn-edit">Edit</a>
+                            <a href="/delete_product/{{ product.id }}" class="btn-delete" onclick="return confirm('Delete this product?')">Delete</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="categories-tab" class="tab-content">
+        <div class="add-container">
+            <div class="form-column">
+                <h3>Add New Category</h3>
+                <form method="POST" class="form">
+                    <input type="hidden" name="action" value="add_category">
+                    <input type="text" name="cat_name" placeholder="Category Name" required>
+                    <button type="submit" class="btn-primary">Add Category</button>
+                </form>
+            </div>
+
+            <div class="products-column">
+                <h3>Categories List</h3>
+                <div class="products-list">
+                    {% for category in categories %}
+                    <div class="product-item">
+                        <div class="product-info">
+                            <strong>{{ category.name }}</strong>
+                            <p>{{ category.products|length }} products</p>
+                        </div>
+                        <div class="product-actions">
+                            <a href="/edit_category/{{ category.id }}" class="btn-edit">Edit</a>
+                            <a href="/delete_category/{{ category.id }}" class="btn-delete" onclick="return confirm('Delete this category and all its products?')">Delete</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function showTab(tabName) {
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Show selected tab
+    document.getElementById(tabName + '-tab').classList.add('active');
+    event.target.classList.add('active');
+}
+</script>
+{% endblock %}

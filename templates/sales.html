@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Sales - Inventory Management{% endblock %}
+
+{% block content %}
+<div class="sales-section">
+    <div class="receipt-container">
+        <div class="receipt-header">
+            <h1>INVENTORY STORE</h1>
+            <p>Receipt</p>
+            <p class="receipt-date">{{ now().strftime('%B %d, %Y %I:%M %p') }}</p>
+            <div class="receipt-divider"></div>
+        </div>
+
+        <div class="receipt-body">
+            {% if cart %}
+            <table class="receipt-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>
+                            <form method="POST" action="/update_cart/{{ item.id }}" class="qty-form">
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.max_quantity }}">
+                                <button type="submit" class="btn-tiny">✓</button>
+                            </form>
+                        </td>
+                        <td>₱{{ "%.2f"|format(item.price) }}</td>
+                        <td>₱{{ "%.2f"|format(item.price * item.quantity) }}</td>
+                        <td>
+                            <form method="POST" action="/update_cart/{{ item.id }}" style="display:inline;">
+                                <input type="hidden" name="quantity" value="0">
+                                <button type="submit" class="btn-remove">×</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-total">
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <span>₱{{ "%.2f"|format(total) }}</span>
+                </div>
+                <div class="total-row grand-total">
+                    <span>TOTAL:</span>
+                    <span>₱{{ "%.2f"|format(total) }}</span>
+                </div>
+            </div>
+
+            <div class="receipt-actions">
+                <form method="POST" style="width: 100%;">
+                    <button type="submit" class="btn-checkout">Complete Sale</button>
+                </form>
+                <a href="/clear_cart" class="btn-clear">Clear Cart</a>
+            </div>
+
+            {% else %}
+            <div class="empty-cart">
+                <p>🛒 Cart is empty</p>
+                <a href="/" class="btn-shop">Start Shopping</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="receipt-footer">
+            <p>Thank you for shopping!</p>
+            <div class="receipt-divider"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

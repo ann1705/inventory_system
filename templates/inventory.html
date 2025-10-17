@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory - Inventory Management{% endblock %}
+
+{% block content %}
+<div class="inventory-section">
+    <h2>Current Stock Inventory</h2>
+    <table class="inventory-table">
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category.name }}</td>
+                <td>₱{{ "%.2f"|format(product.price) }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>
+                    {% if product.quantity == 0 %}
+                    <span class="status-badge out-of-stock">Out of Stock</span>
+                    {% elif product.quantity < 10 %}
+                    <span class="status-badge low-stock">Low Stock</span>
+                    {% else %}
+                    <span class="status-badge in-stock">In Stock</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2 style="margin-top: 3rem;">Sales History by Month</h2>
+    {% for month, sales in monthly_sales.items() %}
+    <div class="month-section">
+        <h3 class="month-header">{{ month }}</h3>
+        <table class="sales-history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Product</th>
+                    <th>Quantity Sold</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sale in sales %}
+                <tr>
+                    <td>{{ sale.date_sold.strftime('%d %b, %I:%M %p') }}</td>
+                    <td>{{ sale.product_name }}</td>
+                    <td>{{ sale.quantity_sold }}</td>
+                    <td>₱{{ "%.2f"|format(sale.unit_price) }}</td>
+                    <td>₱{{ "%.2f"|format(sale.total_price) }}</td>
+                </tr>
+                {% endfor %}
+                <tr class="month-total">
+                    <td colspan="4"><strong>Month Total:</strong></td>
+                    <td><strong>₱{{ "%.2f"|format(sales|sum(attribute='total_price')) }}</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

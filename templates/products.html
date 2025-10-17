@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} - Products{% endblock %}
+
+{% block content %}
+<div class="products-section">
+    <div class="header-with-button">
+        <h2>{{ category.name }} Products</h2>
+        <a href="/" class="btn-back">← Back to Categories</a>
+    </div>
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <h3>{{ product.name }}</h3>
+            <p class="price">₱{{ "%.2f"|format(product.price) }}</p>
+            <p class="quantity">Stock: {{ product.quantity }}</p>
+            <a href="/add_to_cart/{{ product.id }}" class="btn-sale">Add to Cart</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
